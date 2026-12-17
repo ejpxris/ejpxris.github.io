@@ -274,16 +274,13 @@
       <div class="grid">
         <p class="lead" data-sc-in>Placements, collaborations and production requests: send EJ a message.<br>
           <a href="mailto:contact@ejparismusic.com">contact@ejparismusic.com</a></p>
-        <!-- FORM: FormSubmit (formsubmit.co) emails each message to EJ's Gmail. After the one-time activation email,
-             replace the address in the action with the private code FormSubmit gives, so the Gmail isn't in the page. -->
-        <form id="contact-form" action="https://formsubmit.co/ejpxris@gmail.com" method="POST" data-sc-in>
+        <!-- FORM: Formspree (formspree.io) emails each message to EJ. -->
+        <form id="contact-form" action="https://formspree.io/f/maejdngr" method="POST" data-sc-in>
           <input type="hidden" name="_subject" value="New message from ejparismusic.com">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
           <div class="f"><label for="n">Name</label><input id="n" name="name" required autocomplete="name"></div>
           <div class="f"><label for="e">Email</label><input id="e" name="email" type="email" required autocomplete="email"></div>
           <div class="f"><label for="m">Message</label><textarea id="m" name="message" required></textarea></div>
-          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit">Send message</button>
         </form>
       </div>
