@@ -151,6 +151,16 @@
                             text-transform: uppercase; color: var(--sc-ink-soft); }
   .about .grid { grid-template-columns: 1fr; max-width: 820px; }
   @media (max-width: 900px) { .hero { padding: 72px 0 56px; } }
+  /* thank-you screen after the contact form */
+  .thanks { position: fixed; inset: 0; z-index: 100; background: #0a0a0a; display: none; place-items: center;
+            text-align: center; padding: 24px; opacity: 0; transition: opacity 400ms; }
+  .thanks.on { display: grid; }
+  .thanks.show { opacity: 1; }
+  .thanks h2 { font-family: var(--sc-font-display); font-weight: 700; font-size: clamp(36px, 7vw, 64px);
+               letter-spacing: -.03em; text-transform: uppercase; margin: 0 0 16px; }
+  .thanks p { color: var(--sc-ink-soft); font-size: 18px; max-width: 36ch; margin: 0 auto 40px; line-height: 1.6; }
+  .thanks img { width: min(70vw, 320px); height: auto; margin: 0 auto 40px; }
+  .form-error { color: #f87171; font-size: 14px; margin: 12px 0 0; display: none; }
 </style>
 </head>
 <body>
@@ -282,12 +292,22 @@
           <div class="f"><label for="m">Message</label><textarea id="m" name="message" required></textarea></div>
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit">Send message</button>
+          <p class="form-error" role="alert">Something went wrong. Please try again, or email contact@ejparismusic.com.</p>
         </form>
       </div>
     </div>
   </section>
 
 </main>
+
+<div class="thanks" id="thanks" role="dialog" aria-modal="true" aria-labelledby="thanks-h">
+  <div>
+    <h2 id="thanks-h">Thank you</h2>
+    <p>Your message was sent. EJ will get back to you as soon as possible.</p>
+    <img src="img/ejpxris-logo-refined-800w.png" alt="EJPXRIS">
+    <div><a class="btn btn--ghost" href="#top" id="thanks-back">Back to the site</a></div>
+  </div>
+</div>
 
 <footer>
   <div class="wrap">
@@ -328,6 +348,26 @@
       track.style.transform = 'translate3d(' + x + 'px,0,0)';
       requestAnimationFrame(loop);
     })();
+  })();
+  // Contact form: send in the background, then show our own thank-you screen (no Formspree page).
+  (function () {
+    var form = document.getElementById('contact-form');
+    var box = document.getElementById('thanks');
+    var err = form.querySelector('.form-error');
+    var btn = form.querySelector('button[type=submit]');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      err.style.display = 'none'; btn.disabled = true; btn.textContent = 'Sending...';
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset();
+          box.classList.add('on'); requestAnimationFrame(function () { box.classList.add('show'); });
+          document.getElementById('thanks-back').focus(); })
+        .catch(function () { err.style.display = 'block'; })
+        .then(function () { btn.disabled = false; btn.textContent = 'Send message'; });
+    });
+    document.getElementById('thanks-back').addEventListener('click', function () {
+      box.classList.remove('show', 'on');
+    });
   })();
 </script>
 </body>
