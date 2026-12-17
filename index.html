@@ -174,6 +174,22 @@
     .credit .feat { display: none; }
   }
   /* thank-you screen after the contact form */
+  /* section slide-ins: stronger than the engine's 14px rise, still fire once on scroll */
+  [data-sc-in].from-l { transform: translate3d(-90px, 0, 0); }
+  [data-sc-in].from-r { transform: translate3d(90px, 0, 0); }
+  [data-sc-in].from-b { transform: translate3d(0, 70px, 0); }
+  [data-sc-in].from-l, [data-sc-in].from-r, [data-sc-in].from-b {
+    transition: opacity 900ms var(--sc-ease-out), transform 900ms var(--sc-ease-out); }
+  [data-sc-in].from-l.sc-in, [data-sc-in].from-r.sc-in, [data-sc-in].from-b.sc-in { transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    [data-sc-in].from-l, [data-sc-in].from-r, [data-sc-in].from-b { transform: none; }
+  }
+  section.block, .hero { overflow-x: clip; }
+  .hero__card { display: grid; justify-self: end; width: 100%; max-width: 420px; }
+  @media (max-width: 900px) { .hero__card { justify-self: stretch; max-width: none; } }
+  .hero__card .credit { width: 100%; }
+  /* big section titles */
+  .about .h2, .contact .h2 { font-size: clamp(52px, 9vw, 112px); line-height: .95; letter-spacing: -.045em; margin-bottom: 40px; }
   .thanks { position: fixed; inset: 0; z-index: 100; background: #0a0a0a; display: none; place-items: center;
             text-align: center; padding: 24px; opacity: 0; transition: opacity 400ms; }
   .thanks.on { display: grid; }
@@ -207,7 +223,7 @@
    <div class="hero">
     <div class="hero__glow" aria-hidden="true"></div>
     <div class="wrap grid">
-      <div>
+      <div data-sc-in class="from-l">
         <p class="label">Producer · aka EJ Paris</p>
         <h1><img src="img/ejpxris-logo-refined-800w.png" alt="EJPXRIS"></h1>
         <p class="tag">from the room to the charts.</p>
@@ -216,6 +232,7 @@
           <a class="btn btn--ghost" href="#shop">Shop beats</a>
         </div>
       </div>
+      <div data-sc-in class="from-r hero__card">
       <article class="credit" data-sc-tilt="4" aria-label="Featured credit: FIELD TRIP">
         <p class="label">Featured credit</p>
         <div class="body">
@@ -229,11 +246,12 @@
           </div>
         </div>
       </article>
+      </div>
     </div>
    </div>
   </section>
 
-  <div class="ticker" aria-label="Credits">
+  <div class="ticker from-b" data-sc-in aria-label="Credits">
     <div class="ticker__track">
       <span>Co-produced 'Rich Viking' for Moneybagg Yo on the RIAA Gold-certified album 'Speak Now'</span>
       <span>Multi platinum producer</span>
@@ -258,11 +276,11 @@
 
   <section class="block store" id="shop">
     <div class="wrap">
-      <div data-sc-in>
+      <div data-sc-in class="from-l">
         <p class="label">Beat store</p>
         <h2 class="h2">Shop beats</h2>
       </div>
-      <iframe src="https://player.beatstars.com/?storeId=153470" title="EJPXRIS beat store" loading="lazy"> -- none -- </iframe>
+      <iframe data-sc-in class="from-b" src="https://player.beatstars.com/?storeId=153470" title="EJPXRIS beat store" loading="lazy"> -- none -- </iframe>
     </div>
   </section>
 
@@ -282,12 +300,12 @@
 
   <section class="block about" id="about">
     <div class="wrap">
-      <div data-sc-in>
+      <div data-sc-in class="from-l">
         <p class="label">The producer</p>
         <h2 class="h2">About EJ</h2>
       </div>
       <div class="grid">
-        <p class="bio" data-sc-in>EJ PARIS (Edin Jakupovic), known professionally as EJPXRIS, is an international producer and
+        <p class="bio from-r" data-sc-in>EJ PARIS (Edin Jakupovic), known professionally as EJPXRIS, is an international producer and
           sound designer crafting production for major labels including YEEZY, RCA, WMG, and Universal Music Group.
           Defining his sound is a signature, unreplicable chopping technique: meticulously resampling raw audio takes to
           create highly textured compositions that stand alone in modern music. Centered around physical hardware like the
@@ -299,15 +317,15 @@
 
   <section class="block contact" id="contact">
     <div class="wrap">
-      <div data-sc-in>
+      <div data-sc-in class="from-l">
         <p class="label">Contact</p>
-        <h2 class="h2" data-sc-kinetic="lines" data-sc-cue="0.1">Let's make the next one</h2>
+        <h2 class="h2">Let's make the next one</h2>
       </div>
       <div class="grid">
-        <p class="lead" data-sc-in>Placements, collaborations and production requests: send EJ a message.<br>
+        <p class="lead from-l" data-sc-in>Placements, collaborations and production requests: send EJ a message.<br>
           <a href="mailto:contact@ejparismusic.com">contact@ejparismusic.com</a></p>
         <!-- FORM: Formspree (formspree.io) emails each message to EJ. -->
-        <form id="contact-form" action="https://formspree.io/f/maejdngr" method="POST" data-sc-in>
+        <form id="contact-form" action="https://formspree.io/f/maejdngr" method="POST" data-sc-in class="from-r">
           <input type="hidden" name="_subject" value="New message from ejparismusic.com">
           <div class="f"><label for="n">Name</label><input id="n" name="name" required autocomplete="name"></div>
           <div class="f"><label for="e">Email</label><input id="e" name="email" type="email" required autocomplete="email"></div>
@@ -332,7 +350,7 @@
 </div>
 
 <footer>
-  <div class="wrap">
+  <div class="wrap from-b" data-sc-in>
     <div class="row">
       <div class="links">
         <a class="logo" href="#top"><img src="img/ejpxris-logo-refined-200w.png" alt="EJPXRIS" style="height:26px;width:auto"></a>
