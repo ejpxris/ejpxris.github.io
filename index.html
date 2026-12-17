@@ -190,6 +190,17 @@
   .hero__card .credit { width: 100%; }
   /* big section titles */
   .about .h2, .contact .h2 { font-size: clamp(52px, 9vw, 112px); line-height: .95; letter-spacing: -.045em; margin-bottom: 40px; }
+  /* Apple-style scroll effects */
+  .store iframe { --k: clamp(0, calc((var(--sc-p, 1) - .02) * 5), 1);
+                  transform: scale(calc(.9 + .1 * var(--k))); opacity: calc(.6 + .4 * var(--k));
+                  transform-origin: 50% 0; will-change: transform, opacity; }
+  .about__stage { min-height: 100vh; display: grid; align-items: center; padding: 72px 0 40px; }
+  .about .grid { max-width: 900px; }
+  .about p.bio { font-size: clamp(16px, 1.9vw, 24px); line-height: 1.6; color: var(--sc-ink); }
+  .credit[data-sc-spotlight] { background:
+      radial-gradient(320px circle at calc(var(--sc-mx, .5) * 100%) calc(var(--sc-my, .5) * 100%), rgba(255,255,255,.08), transparent 60%),
+      var(--sc-surface); }
+  @media (prefers-reduced-motion: reduce) { .store iframe { transform: none; opacity: 1; } }
   .thanks { position: fixed; inset: 0; z-index: 100; background: #0a0a0a; display: none; place-items: center;
             text-align: center; padding: 24px; opacity: 0; transition: opacity 400ms; }
   .thanks.on { display: grid; }
@@ -228,12 +239,12 @@
         <h1><img src="img/ejpxris-logo-refined-800w.png" alt="EJPXRIS"></h1>
         <p class="tag">from the room to the charts.</p>
         <div class="ctas">
-          <a class="btn btn--solid" href="#contact">Work with EJ</a>
-          <a class="btn btn--ghost" href="#shop">Shop beats</a>
+          <a class="btn btn--solid" href="#contact" data-sc-magnet="0.3">Work with EJ</a>
+          <a class="btn btn--ghost" href="#shop" data-sc-magnet="0.3">Shop beats</a>
         </div>
       </div>
       <div data-sc-in class="from-r hero__card">
-      <article class="credit" data-sc-tilt="4" aria-label="Featured credit: FIELD TRIP">
+      <article class="credit" data-sc-tilt="4" data-sc-spotlight aria-label="Featured credit: FIELD TRIP">
         <p class="label">Featured credit</p>
         <div class="body">
           <img src="img/field-trip-cover.webp" alt="FIELD TRIP cover art">
@@ -274,13 +285,13 @@
 
 
 
-  <section class="block store" id="shop">
+  <section class="block store" id="shop" data-sc-act="flow">
     <div class="wrap">
       <div data-sc-in class="from-l">
         <p class="label">Beat store</p>
         <h2 class="h2">Shop beats</h2>
       </div>
-      <iframe data-sc-in class="from-b" src="https://player.beatstars.com/?storeId=153470" title="EJPXRIS beat store" loading="lazy"> -- none -- </iframe>
+      <iframe src="https://player.beatstars.com/?storeId=153470" title="EJPXRIS beat store" loading="lazy"> -- none -- </iframe>
     </div>
   </section>
 
@@ -298,14 +309,15 @@
     </div>
   </section>
 
-  <section class="block about" id="about">
+  <section class="about" id="about" data-sc-act="pin" data-sc-span="1.8" data-sc-drift="#150d0d">
+   <div data-sc-stage class="about__stage">
     <div class="wrap">
       <div data-sc-in class="from-l">
         <p class="label">The producer</p>
         <h2 class="h2">About EJ</h2>
       </div>
       <div class="grid">
-        <p class="bio from-r" data-sc-in>EJ PARIS (Edin Jakupovic), known professionally as EJPXRIS, is an international producer and
+        <p class="bio" data-sc-cue="0.02 3 0.2" data-sc-kinetic="words">EJ PARIS (Edin Jakupovic), known professionally as EJPXRIS, is an international producer and
           sound designer crafting production for major labels including YEEZY, RCA, WMG, and Universal Music Group.
           Defining his sound is a signature, unreplicable chopping technique: meticulously resampling raw audio takes to
           create highly textured compositions that stand alone in modern music. Centered around physical hardware like the
@@ -313,14 +325,13 @@
           architecture alongside elite industry hitmakers.</p>
       </div>
     </div>
+   </div>
   </section>
 
-  <section class="block contact" id="contact">
+  <section class="block contact" id="contact" data-sc-act="flow">
     <div class="wrap">
-      <div data-sc-in class="from-l">
-        <p class="label">Contact</p>
-        <h2 class="h2">Let's make the next one</h2>
-      </div>
+      <p class="label from-l" data-sc-in>Contact</p>
+      <h2 class="h2" data-sc-cue="0.06 3 0.06" data-sc-kinetic="words">Let's make the next one</h2>
       <div class="grid">
         <p class="lead from-l" data-sc-in>Placements, collaborations and production requests: send EJ a message.<br>
           <a href="mailto:contact@ejparismusic.com">contact@ejparismusic.com</a></p>
@@ -331,7 +342,7 @@
           <div class="f"><label for="e">Email</label><input id="e" name="email" type="email" required autocomplete="email"></div>
           <div class="f"><label for="m">Message</label><textarea id="m" name="message" required></textarea></div>
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit">Send message</button>
+          <button type="submit" data-sc-magnet="0.15">Send message</button>
           <p class="form-error" role="alert">Something went wrong. Please try again, or email contact@ejparismusic.com</p>
         </form>
       </div>
