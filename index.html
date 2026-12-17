@@ -132,9 +132,9 @@
   img[alt="EJPXRIS"] { filter: invert(1); }
 
   /* scroll-craft layer */
-  .hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 0; }
+  .hero { position: relative; overflow: hidden; padding: 36px 0 32px; }
   .hero > .wrap { width: 100%; }
-  .hero__glow { position: absolute; inset: -20% -10% auto auto; width: 70vw; height: 90vh; pointer-events: none;
+  .hero__glow { position: absolute; inset: -40% -10% auto auto; width: 60vw; height: 70vh; pointer-events: none;
                 background: radial-gradient(closest-side, rgba(120,30,30,.35), transparent 70%); }
   .credit { box-shadow: var(--sc-e3), var(--sc-edge); }
   .peak { display: grid; place-items: center; text-align: left; }
@@ -150,7 +150,28 @@
   .peak__stats div > span { display: block; margin-top: 10px; font-size: 11px; font-weight: 600; letter-spacing: .2em;
                             text-transform: uppercase; color: var(--sc-ink-soft); }
   .about .grid { grid-template-columns: 1fr; max-width: 820px; }
-  @media (max-width: 900px) { .hero { padding: 72px 0 56px; } }
+  /* compact top: logo, buttons and the credit card small so the store shows near the top */
+  .hero .grid { gap: 28px; }
+  .hero h1 { margin: 10px 0 8px; }
+  .hero h1 img { width: min(100%, 340px); }
+  .hero .tag { font-size: 16px; margin: 0 0 18px; }
+  .credit { padding: 16px 18px; border-radius: 11px; max-width: 420px; justify-self: end; }
+  .credit .body { grid-template-columns: 84px 1fr; gap: 14px; margin-top: 10px; }
+  .credit h2 { font-size: 20px; margin: 0 0 4px; }
+  .credit .who, .credit .feat, .credit .chart { font-size: 12px; }
+  .credit .feat { margin: 1px 0 6px; }
+  .credit .chart { margin: 0 0 8px; }
+  .credit .listen { font-size: 11px; }
+  .ticker { padding: 11px 0; }
+  section.block.store { padding-top: 36px; }
+  @media (max-width: 900px) {
+    .hero { padding: 24px 0 22px; }
+    .hero .grid { gap: 18px; }
+    .hero h1 img { width: min(100%, 260px); }
+    .credit { justify-self: stretch; max-width: none; }
+    .credit .body { grid-template-columns: 64px 1fr; }
+    .credit .feat { display: none; }
+  }
   /* thank-you screen after the contact form */
   .thanks { position: fixed; inset: 0; z-index: 100; background: #0a0a0a; display: none; place-items: center;
             text-align: center; padding: 24px; opacity: 0; transition: opacity 400ms; }
@@ -181,11 +202,11 @@
 
 <main id="top">
 
-  <section data-sc-act="pin" data-sc-span="1.35" data-sc-drift="#0a0a0a">
-   <div data-sc-stage class="hero">
-    <div class="hero__glow" data-sc-parallax="-0.25" aria-hidden="true"></div>
+  <section>
+   <div class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
     <div class="wrap grid">
-      <div data-sc-cue="0 2 0" data-sc-parallax="-0.08">
+      <div>
         <p class="label">Producer · aka EJ Paris</p>
         <h1><img src="img/ejpxris-logo-refined-800w.png" alt="EJPXRIS"></h1>
         <p class="tag">from the room to the charts.</p>
@@ -194,7 +215,7 @@
           <a class="btn btn--ghost" href="#shop">Shop beats</a>
         </div>
       </div>
-      <article class="credit" data-sc-cue="0 2 0" data-sc-parallax="0.06" data-sc-tilt="5" aria-label="Featured credit: FIELD TRIP">
+      <article class="credit" data-sc-tilt="4" aria-label="Featured credit: FIELD TRIP">
         <p class="label">Featured credit</p>
         <div class="body">
           <img src="img/field-trip-cover.webp" alt="FIELD TRIP cover art">
